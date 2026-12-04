@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienes Raíces</title>
+    <link rel="stylesheet" href="build/css/app.css">
+</head>
+<body>
+    
+    <header class="header">
+        <div class="contenedor contenido-header">
+            <div class="barra">
+                <a href="/"> <!-- Lleva a la página principal, / hace referencia a la misma llamarse -->
+                    <img src="build/img/logo.svg" alt="Logotipo de Bienes Raíces">
+                </a>
+
+                <nav class="navegacion">
+                    <a href="nosotros.html">Nosotros</a>
+                    <a href="anuncios.html">Anuncios</a>
+                    <a href="blog.html">Blog</a>
+                    <a href="contacto.html">Contacto</a>
+                </nav>
+             </div>  <!-- Cierre de la barra -->
+        </div>
+    </header>
+
+    <main class="contenedor seccion">
+        <h1>Contacto</h1>
+
+        <picture>
+            <source srcset="build/img/destacada3.webp" type="image/webp">
+            <source srcset="build/img/destacada3.jpg" type="image/jpeg">
+            <img loading="lazy" src="build/img/destacada3.jpg" alt="Imagen Contacto">
+        </picture>
+
+        <h2>Llene el formulario de contacto</h2>
+
+        <form class="formulario">
+            <fieldset>
+                <legend>Información Perosonal</legend>
+                
+                <label for="nombre">Nombre</label> <!-- Cuando alguien dé click en el label se debe activar el input, para esto se debe poner un for y en el input, un id que se llamen igual -->
+                <input type="text" placeholder="Tu nombre" id="nombre">
+                
+                <label for="email">E-Mail</label> <!-- Cuando alguien dé click en el label se debe activar el input, para esto se debe poner un for y en el input, un id que se llamen igual -->
+                <input type="email" placeholder="Tu correo" id="email">
+                
+                <label for="telefono">Teléfono</label> <!-- Cuando alguien dé click en el label se debe activar el input, para esto se debe poner un for y en el input, un id que se llamen igual -->
+                <input type="tel" placeholder="Tu teléfono" id="telefono">
+                
+                <label for="mensaje">Mensaje:</label> <!-- Cuando alguien dé click en el label se debe activar el input, para esto se debe poner un for y en el input, un id que se llamen igual -->
+                <textarea id="mensaje"></textarea>
+            
+            </fieldset>
+
+            <fieldset>
+                <legend>Información sobre la propiedad</legend>
+                
+                <label for="opciones">Vende o compra</label> <!-- Cuando alguien dé click en el label se debe activar el input, para esto se debe poner un for y en el input, un id que se llamen igual -->
+                <select id="opciones">
+                    <option value="" disabled selected>-- Seleccione --</option>
+                    <option value="Compra">Compra</option>
+                    <option value="Vende">Vende</option>
+                </select>
+
+                <label for="presupuesto">Precio o Presupuesto</label> <!-- Cuando alguien dé click en el label se debe activar el input, para esto se debe poner un for y en el input, un id que se llamen igual -->
+                <input type="number" placeholder="Tu Precio o Presupuesto" id="presupuesto">
+                
+            </fieldset>
+
+            <fieldset>
+                <legend>Información sobre la propiedad</legend>
+                
+                <p>¿Cómo desea ser contactado?</p>
+                
+                <!-- Para el radio button se debe agregar en un div -->
+                <div class="forma-contacto">
+                    <label for="contactar-telefono">Teléfono</label>
+                    <input name="contacto" type="radio" value="telefono" id="contactar-telefono"> <!-- Se debe agregar la propiedad name y esta se debe llamar igual en todas las opciones, ya que si no se hace así, se pueden seleccionar todos los radio button -->
+                    
+                    <label for="contactar-email">E-Mail</label>
+                    <input name="contacto" type="radio" value="email" id="contactar-email">
+                </div>
+
+                <p>Si eligió teléfono, elija la fecha y lahora para ser contactado</p>
+
+                <label for="fecha">Fecha</label> <!-- Cuando alguien dé click en el label se debe activar el input, para esto se debe poner un for y en el input, un id que se llamen igual -->
+                <input type="date" id="fecha">
+                
+                <label for="hora">Hora</label> <!-- Cuando alguien dé click en el label se debe activar el input, para esto se debe poner un for y en el input, un id que se llamen igual -->
+                <input type="time" id="hora" min="09:00" max="18:00"> <!-- Para limitar el rango de horas se hace con un min y un max -->
+                
+            </fieldset>
+
+            <input class="boton-verde" type="submit" value="Enviar">
+        </form>
+    </main>
+
+    <footer class="footer seccion">
+        <div class="contenedor" contenedor-footer>
+            <nav class="navegacion">
+                <a href="nosotros.html">Nosotros</a>
+                <a href="anuncios.html">Anuncios</a>
+                <a href="blog.html">Blog</a>
+                <a href="contacto.html">Contacto</a>
+            </nav>
+        </div>
+        <p class="copyright">Todos los derechos reservados 2026 &copy;</p>
+    </footer>
+
+
+
+    <script src="build/js/bundle.min.js"></script>
+</body>
+</html>

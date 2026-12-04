@@ -1,0 +1,55 @@
+@include tablet {
+    .seccion-inferior {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        column-gap: 2rem;
+    }
+}
+
+.entrada-blog {
+    margin-bottom: 2rem;
+
+    @include tablet {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        column-gap: 2rem;
+    }
+
+    &:last-of-type {
+        margin-bottom: 0;
+    }
+}
+
+.informacion-meta { // En este caso la volvimos global ya que hay varias partes de la página que lo comparte, así que cuando pase esto, se crea una clase y se saca del selector para que tenga su propio bloque
+    span {
+        color: $amarillo;
+    }
+}
+
+.texto-entrada {
+    a {
+        color: $negro;
+        margin-top: 2rem; // Si uno pone solo esta línea no va a servir, porque los enlaces son de tipo inline, se deben cambiar a block para poderle poner margin
+        display: block;
+
+        @include tablet {
+            margin-top: 0;
+        }
+    }
+
+    h4 {
+        margin: 0;
+        line-height: 1.4;
+
+        // Para crear la línea se debe crear un pseudo elemento
+        &::after {
+            content: '';
+            display: block;
+            width: 15rem;
+            height: 0.5rem;
+            background-color: $verde;
+            margin-top: 1rem;
+        }
+
+    }
+}

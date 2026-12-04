@@ -1,0 +1,11 @@
+.boton-amarillo {
+    @include boton($amarillo, inline-block); // Se le pasan los parámetros según se definan en los mixins
+}
+
+.boton-amarillo-block {
+    @include boton($amarillo, block); // Se le pasan los parámetros según se definan en los mixins
+}
+
+.boton-verde {
+    @include boton($verde, inline-block); 
+}

@@ -1,0 +1,72 @@
+.barra {
+    display: flex; // Colocará los elementos uno al lado del otro 
+    flex-direction: column;
+    align-items: center;
+    padding-top: 3rem;
+
+    @include tablet {
+        flex-direction: row;
+        justify-content: space-between;       
+    }
+}
+
+.navegacion {
+    // display: none; // No aparece a menos que sea tamaño tablet
+    visibility: hidden; // Lo mismo del display pero se puede animar
+    opacity: 0;
+    transition: visibility 0.3s ease-in-out, opacity 0.5s linear;
+
+    @include tablet {
+        display: flex;
+        align-items: center; // Centra ambos textos de forma vertical
+        opacity: 1;
+        visibility: visible;
+    }
+
+    a {
+        color: $blanco;
+        text-decoration: none;
+        font-size: 2.2rem;
+        display: block; // Toma todo el ancho disponible
+        text-align: center;
+
+        @include tablet {
+            margin-right: 2rem;
+            font-size: 1.8rem;
+            &:last-of-type { // Al último elemento le quita el margen
+                margin-right: 0;
+            }     
+        }
+    }
+}
+
+// Menú de hamburguesa
+// @include tablet {
+//     .mobile-menu {
+
+//     }
+// }  Hace lo mismo que el de abajo
+
+.mobile-menu {
+    @include tablet {
+        display: none;
+    }
+
+    img {
+        width: 5rem;
+    }
+
+}
+
+.mostrar {
+    // display: block; Para evitar que sea rigido, se cambia por flex, así, se peude modificar
+            // display: flex;
+            // flex-direction: column;
+
+            // @include tablet {
+            //     flex-direction: row;
+            // }  *****  Todo esto se puede cambiar por un visibility ************
+    visibility: visible;
+    opacity: 1;
+}
+
